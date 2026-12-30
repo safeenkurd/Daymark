@@ -7,9 +7,9 @@ import {
   ArrowRight,
   FlaskConical,
 } from "lucide-react";
-import { useStore } from "./store";
+import { useStore } from "../store/useStore";
 
-export function Login() {
+export function LoginPage() {
   const { status, signIn, error } = useStore();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
