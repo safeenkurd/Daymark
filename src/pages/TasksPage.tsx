@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { LogOut, Plus, ListChecks } from "lucide-react";
-import { useStore } from "./store";
+import { useStore } from "../store/useStore";
 
 const filters = ["All", "Active", "Completed"] as const;
-export function Tasks() {
+export function TasksPage() {
   const { user, tasks, adding, error, add, toggle, logout } = useStore();
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
   const [draft, setDraft] = useState("");
