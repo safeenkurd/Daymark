@@ -1,0 +1,295 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    500 15px "Manrope Variable",
+    sans-serif;
+  color: #14213b;
+  background: #bcdafa;
+  --blue: #345def;
+  --muted: #60708a;
+  --line: #dce2ec;
+}
+body,
+h1,
+p,
+ul {
+  margin: 0;
+}
+main {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 42px 16px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.landscape {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.panel {
+  width: min(100%, 442px);
+  min-width: 0;
+  padding: 40px 42px;
+  border-radius: 26px;
+  background: #fffffffa;
+  box-shadow:
+    0 22px 70px #132b6036,
+    0 3px 10px #16345712;
+  text-align: center;
+}
+.brand,
+button,
+.field,
+header,
+.add,
+nav,
+.divider,
+.empty,
+li label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand,
+button,
+.empty {
+  justify-content: center;
+}
+.brand {
+  font-weight: 850;
+  font-size: 23px;
+  letter-spacing: -1px;
+  margin-bottom: 30px;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -1.4px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+p {
+  margin: 7px 0 28px;
+  color: var(--muted);
+}
+form {
+  text-align: left;
+}
+label,
+button,
+header {
+  font-size: 14px;
+  font-weight: 700;
+}
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 11px;
+  min-height: 42px;
+  padding: 0 10px;
+  transition: background 0.16s;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+button:hover:not(:disabled) {
+  background: #edf2ff;
+  color: var(--blue);
+}
+svg:not(.landscape) {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.85;
+  flex-shrink: 0;
+}
+.field,
+.add input,
+.demo {
+  border: 1px solid var(--line);
+  height: 50px;
+  border-radius: 11px;
+  background: white;
+}
+.field,
+.add input {
+  padding: 0 14px;
+  color: #74829b;
+  box-shadow: 0 2px 4px #15275d05;
+}
+.field {
+  margin: 8px 0 19px;
+  padding-right: 5px;
+}
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+.field input,
+.add input {
+  color: #17243b;
+  outline: none;
+}
+input::placeholder {
+  color: #8994a8;
+}
+.field:focus-within,
+.add input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #345def18;
+}
+.primary,
+.demo {
+  width: 100%;
+  font-size: 15px;
+  height: 50px;
+}
+.primary {
+  background: var(--blue);
+  color: white;
+  margin-top: 25px;
+  box-shadow: 0 4px 10px #345def26;
+}
+.primary:hover:not(:disabled) {
+  background: #244cd6;
+  color: white;
+}
+.demo {
+  color: #354562;
+}
+.divider {
+  gap: 15px;
+  margin: 19px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  background: var(--line);
+  height: 1px;
+  flex: 1;
+}
+[role="alert"] {
+  color: #b02338;
+  font-size: 14px;
+  margin: 14px 0;
+}
+.ready {
+  width: min(100%, 650px);
+  text-align: left;
+}
+.ready .brand {
+  justify-content: start;
+  margin: 0;
+}
+header {
+  margin: 16px 0 26px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+header img {
+  border-radius: 50%;
+  background: #edf2ff;
+}
+header button {
+  margin-left: auto;
+  color: var(--muted);
+}
+.add .primary {
+  width: auto;
+  margin: 0;
+  padding: 0 18px;
+}
+.add button:disabled {
+  cursor: default;
+}
+nav {
+  margin: 24px 0 12px;
+  gap: 4px;
+  color: var(--muted);
+}
+nav button[aria-pressed="true"] {
+  color: #234edc;
+  background: #edf2ff;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  border-top: 1px solid var(--line);
+}
+li label {
+  cursor: pointer;
+  padding: 17px 2px;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-size: 15px;
+  gap: 14px;
+}
+li input {
+  margin: 0;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+input:checked + span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.empty {
+  margin: 35px 0;
+}
+@media (max-aspect-ratio: 6/5) {
+  .landscape {
+    width: max(145%, 120svh);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 540px) {
+  main {
+    padding: 28px 16px;
+  }
+  .panel {
+    padding: 30px 23px;
+    border-radius: 22px;
+  }
+  input {
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  .brand {
+    margin-bottom: 23px;
+  }
+  nav button,
+  header button {
+    font-size: 13px;
+    padding: 0 7px;
+  }
+  .add .primary {
+    padding: 0 10px;
+    gap: 4px;
+  }
+}
