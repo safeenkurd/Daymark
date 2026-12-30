@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import * as api from "./api";
+import * as api from "../services/dummyJson";
 
 type Task = api.Todo & { pending?: boolean };
 interface State {
