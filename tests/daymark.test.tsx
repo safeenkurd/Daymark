@@ -2,9 +2,9 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Tasks } from "../src/Tasks";
-import { Login } from "../src/Login";
-import { useStore } from "../src/store";
+import { TasksPage } from "../src/pages/TasksPage";
+import { LoginPage } from "../src/pages/LoginPage";
+import { useStore } from "../src/store/useStore";
 
 const state = useStore.getState;
 const fetchMock = vi.fn();
@@ -33,7 +33,7 @@ afterEach(() => {
 it("shows an invalid credentials message without storing a session", async () => {
   respond({}, 400);
   const user = userEvent.setup();
-  render(<Login />);
+  render(<LoginPage />);
   await user.type(screen.getByLabelText("Username"), "demo");
   await user.type(screen.getByLabelText("Password"), "wrong");
   await user.click(screen.getByText("Sign in"));
@@ -90,7 +90,7 @@ it("renews an expiring token before writing", async () => {
 it("updates counts and the filtered empty state", async () => {
   await signIn();
   const user = userEvent.setup();
-  render(<Tasks />);
+  render(<TasksPage />);
   await user.click(screen.getByText("Active"));
   respond({ ...task, completed: true });
   await user.click(screen.getByRole("checkbox"));
